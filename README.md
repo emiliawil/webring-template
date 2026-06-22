@@ -6,7 +6,7 @@ The three core files:
 
 - **`members.json`** — the ring itself: a name, a home URL, and the list of member sites.
 - **`webring.js`** — a `<webring-widget>` custom element. Members drop it on their site; it finds the current site in the list (by hostname) and renders **prev / random / next** links to its neighbours.
-- **`index.html`** — the ring's home page: a member directory, join instructions, a live widget preview, and an FAQ.
+- **`index.html`** — the ring's home page: a member directory, join instructions, a live widget preview, and an FAQ. [See a live preview](https://emiliawil.github.io/webring-template/).
 
 There's no build step or framework, just host the folder anywhere static.
 
