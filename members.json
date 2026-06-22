@@ -1,0 +1,9 @@
+{
+  "name": "My Webring",
+  "home": "https://my-webring.example",
+  "members": [
+    { "url": "https://example.com", "name": "Example Member" },
+    { "url": "https://example.org", "name": "Another Member" },
+    { "url": "https://example.net", "name": "Third Member" }
+  ]
+}

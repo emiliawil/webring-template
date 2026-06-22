@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- EDIT: your ring's name and description -->
+    <title>My Webring</title>
+    <meta
+      name="description"
+      content="A webring for [describe who this ring is for]."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <main>
+        <!-- EDIT: your ring's heading and tagline -->
+        <h1>My <span class="mark">Web</span>ring</h1>
+        <p class="lede">A webring for [describe who this ring is for].</p>
+
+        <h2>Members <span id="count"></span></h2>
+        <ul class="dir" id="dir">
+          <li class="msg">Loading the ring…</li>
+        </ul>
+
+        <h2>Join</h2>
+        <ol>
+          <li>
+            Open a
+            <!-- EDIT: link to your repo -->
+            <a href="https://github.com/your-username/your-webring"
+              >pull request</a
+            >
+            adding yourself to <code>members.json</code>:
+          </li>
+        </ol>
+        <pre>{ <span class="c">"url"</span>: <span class="c">"https://yoursite.example"</span>, <span class="c">"name"</span>: <span class="c">"Site name"</span> }</pre>
+
+        <ol start="2">
+          <li>Add the widget to your site.</li>
+        </ol>
+        <!-- EDIT: replace with the URL where you deploy this ring -->
+        <pre>&lt;<span class="k">script</span> src="https://my-webring.example/webring.js" crossorigin&gt;&lt;/<span class="k">script</span>&gt;</pre>
+        <pre>&lt;<span class="k">webring-widget</span> src="https://my-webring.example/members.json"&gt;&lt;/<span class="k">webring-widget</span>&gt;</pre>
+
+        <h2>Preview</h2>
+        <p class="lede">
+          For the widget, you can pick a style with the
+          <code>variant</code> attribute — here's how each one looks:
+        </p>
+        <div class="switcher">
+          <div class="seg" role="tablist" aria-label="Widget layout">
+            <button
+              class="seg-btn is-active"
+              role="tab"
+              aria-selected="true"
+              data-variant="bar"
+            >
+              bar
+            </button>
+            <button
+              class="seg-btn"
+              role="tab"
+              aria-selected="false"
+              data-variant="compact"
+            >
+              compact
+            </button>
+            <button
+              class="seg-btn"
+              role="tab"
+              aria-selected="false"
+              data-variant="minimal"
+            >
+              minimal
+            </button>
+            <button
+              class="seg-btn"
+              role="tab"
+              aria-selected="false"
+              data-variant="vertical"
+            >
+              vertical
+            </button>
+          </div>
+          <div class="demo">
+            <!-- `site` is set to the example member so the preview renders;
+                 on a real page the widget detects the current hostname. -->
+            <webring-widget
+              id="demoWidget"
+              src="./members.json"
+              site="example.com"
+              home="/"
+            ></webring-widget>
+          </div>
+          <!-- EDIT: replace with the URL where you deploy this ring -->
+          <pre>&lt;<span class="k">webring-widget</span> src="https://my-webring.example/members.json"<span id="varAttr"></span>&gt;&lt;/<span class="k">webring-widget</span>&gt;</pre>
+        </div>
+
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>What is a webring?</summary>
+            <p>
+              A webring is a collection of websites linked together in a loop.
+              Each site shows a small widget with links to the next and previous
+              sites in the ring, so visitors can hop from one member to the next
+              and eventually come back round to where they started. It's an old
+              corner of the web, from before search engines — a way to discover
+              sites by wandering rather than searching.
+            </p>
+          </details>
+          <details>
+            <summary>Who can join?</summary>
+            <!-- EDIT: describe who's eligible for your ring -->
+            <p>
+              [Describe who can join — e.g. members of a community, alumni of a
+              course, friends.] Your site can be a portfolio, a blog, a project
+              — anything that's yours and online.
+            </p>
+          </details>
+          <details>
+            <summary>How do I join?</summary>
+            <p>
+              Open a
+              <!-- EDIT: link to your repo -->
+              <a href="https://github.com/your-username/your-webring"
+                >pull request</a
+              >
+              adding your site to <code>members.json</code> (see the
+              <strong>Join</strong> section above), then add the widget snippet
+              to your site. Once your PR is merged you'll appear in the ring.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need to put the widget on my site?</summary>
+            <p>
+              Yes, that's what makes it a ring. The widget is how visitors
+              travel between members, so each site needs to carry it. It's a
+              single script tag and one element; it loads asynchronously and
+              won't block or break your page if the ring is ever offline. You
+              don't need to put it on your homepage, as long as it's somewhere
+              easily findable on your site for those exploring the ring.
+            </p>
+          </details>
+          <details>
+            <summary>How do I customise the widget?</summary>
+            <p>
+              Two ways. First, pick a layout with the
+              <code>variant</code> attribute — <code>bar</code> (default),
+              <code>compact</code>, <code>minimal</code>, or
+              <code>vertical</code> (see <strong>Preview</strong> above).
+              Second, style it with CSS custom properties on the
+              <code>&lt;webring-widget&gt;</code> element: <code>--wr-fg</code>,
+              <code>--wr-accent</code>, <code>--wr-muted</code>,
+              <code>--wr-border</code>, <code>--wr-radius</code>, and
+              <code>--wr-font</code>. Anything you leave unset inherits your
+              page's own text colour, so it blends in by default. (The element
+              is <code>&lt;webring-widget&gt;</code>.)
+            </p>
+          </details>
+          <details>
+            <summary>My site isn't showing in the ring — why?</summary>
+            <p>
+              The widget matches your site by its hostname. Make sure the
+              <code>url</code> in <code>members.json</code> matches the domain
+              you actually serve the widget from (<code>www.</code> is ignored).
+              If you're testing locally, the widget detects
+              <code>localhost</code> automatically.
+            </p>
+          </details>
+        </div>
+      </main>
+
+      <!-- EDIT: your repo and any links you want in the footer -->
+      <footer class="foot">
+        <a class="inline" href="https://github.com/your-username/your-webring"
+          >Source on GitHub</a
+        >
+        <a
+          class="inline"
+          href="https://github.com/your-username/your-webring/issues/new"
+          >Report an issue</a
+        >
+      </footer>
+    </div>
+
+    <script src="./webring.js"></script>
+    <script>
+      // Preview switcher: flip the demo widget's `variant` live.
+      (() => {
+        const widget = document.getElementById("demoWidget");
+        const varAttr = document.getElementById("varAttr");
+        const btns = document.querySelectorAll(".seg-btn");
+        const select = (v) => {
+          if (v === "bar") widget.removeAttribute("variant");
+          else widget.setAttribute("variant", v);
+          varAttr.textContent = v === "bar" ? "" : ` variant="${v}"`;
+          btns.forEach((b) => {
+            const on = b.dataset.variant === v;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-selected", on);
+          });
+        };
+        btns.forEach((b) =>
+          b.addEventListener("click", () => select(b.dataset.variant)),
+        );
+        select("bar");
+      })();
+    </script>
+    <script>
+      const host = (u) => {
+        try {
+          return new URL(u).hostname.replace(/^www\./, "");
+        } catch {
+          return u;
+        }
+      };
+      (async () => {
+        const dir = document.getElementById("dir");
+        const count = document.getElementById("count");
+        try {
+          const res = await fetch("./members.json", { cache: "default" });
+          if (!res.ok) throw new Error(res.status);
+          const { members } = await res.json();
+          count.textContent = `· ${members.length}`;
+          dir.innerHTML = members
+            .map(
+              (m) =>
+                `<li><a href="${m.url}" rel="external"><span class="nm">${m.name}</span>` +
+                `<span class="host">${host(m.url)}</span></a></li>`,
+            )
+            .join("");
+        } catch {
+          count.textContent = "";
+          dir.innerHTML = `<li class="msg">couldn't load the member list right now.</li>`;
+        }
+      })();
+    </script>
+  </body>
+</html>

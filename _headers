@@ -1,0 +1,8 @@
+# Netlify headers. The widget is embedded on members' own sites, so the script
+# and member list are requested cross-origin — they need permissive CORS.
+
+/webring.js
+  Access-Control-Allow-Origin: *
+
+/members.json
+  Access-Control-Allow-Origin: *
